@@ -11,7 +11,7 @@ from launch_ros.actions import Node
 
 def generate_launch_description():
 
-    package_name = 'bi_pedal_a1'
+    package_name = 'urde_biped'
 
     # Launch configuration variables
     # HW_mode = LaunchConfiguration('HW_mode')

@@ -1,0 +1,219 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.1.3"
+    }
+    doc = """Generated from Composed Stage of root layer /tmp/tmpsrl5foku/urde_biped.usdc
+
+
+Generated from Composed Stage of root layer /tmp/urdf_import_robot__um_98ze/usdex_robot/urde_biped.usdc
+
+
+Generated from Composed Stage of root layer /tmp/urdf_import_robot__um_98ze/temp_robot/robot.usd
+"""
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Scope "Instances"
+{
+    def Xform "body_link" (
+        prepend references = @./geometries.usd@</Geometries/body_link>
+    )
+    {
+        over "body_link"
+        {
+        }
+    }
+
+    def Xform "body_link_1" (
+        prepend references = @./geometries.usd@</Geometries/body_link>
+    )
+    {
+        over "body_link" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "left_hip" (
+        prepend references = @./geometries.usd@</Geometries/left_hip>
+    )
+    {
+        over "left_hip"
+        {
+        }
+    }
+
+    def Xform "left_hip_1" (
+        prepend references = @./geometries.usd@</Geometries/left_hip>
+    )
+    {
+        over "left_hip" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "left_thigh" (
+        prepend references = @./geometries.usd@</Geometries/left_thigh>
+    )
+    {
+        over "left_thigh"
+        {
+        }
+    }
+
+    def Xform "left_thigh_1" (
+        prepend references = @./geometries.usd@</Geometries/left_thigh>
+    )
+    {
+        over "left_thigh" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "left_shin" (
+        prepend references = @./geometries.usd@</Geometries/left_shin>
+    )
+    {
+        over "left_shin"
+        {
+        }
+    }
+
+    def Xform "left_shin_1" (
+        prepend references = @./geometries.usd@</Geometries/left_shin>
+    )
+    {
+        over "left_shin" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "left_foot" (
+        prepend references = @./geometries.usd@</Geometries/left_foot>
+    )
+    {
+        over "left_foot"
+        {
+        }
+    }
+
+    def Xform "left_foot_1" (
+        prepend references = @./geometries.usd@</Geometries/left_foot>
+    )
+    {
+        over "left_foot" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "right_hip" (
+        prepend references = @./geometries.usd@</Geometries/right_hip>
+    )
+    {
+        over "right_hip"
+        {
+        }
+    }
+
+    def Xform "right_hip_1" (
+        prepend references = @./geometries.usd@</Geometries/right_hip>
+    )
+    {
+        over "right_hip" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "right_thigh" (
+        prepend references = @./geometries.usd@</Geometries/right_thigh>
+    )
+    {
+        over "right_thigh"
+        {
+        }
+    }
+
+    def Xform "right_thigh_1" (
+        prepend references = @./geometries.usd@</Geometries/right_thigh>
+    )
+    {
+        over "right_thigh" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "right_shin" (
+        prepend references = @./geometries.usd@</Geometries/right_shin>
+    )
+    {
+        over "right_shin"
+        {
+        }
+    }
+
+    def Xform "right_shin_1" (
+        prepend references = @./geometries.usd@</Geometries/right_shin>
+    )
+    {
+        over "right_shin" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "right_foot" (
+        prepend references = @./geometries.usd@</Geometries/right_foot>
+    )
+    {
+        over "right_foot"
+        {
+        }
+    }
+
+    def Xform "right_foot_1" (
+        prepend references = @./geometries.usd@</Geometries/right_foot>
+    )
+    {
+        over "right_foot" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+}
+

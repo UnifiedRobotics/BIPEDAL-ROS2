@@ -1,0 +1,282 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.1.3"
+    }
+    defaultPrim = "urde_biped"
+    doc = """Generated from Composed Stage of root layer /tmp/tmpsrl5foku/urde_biped.usdc
+
+
+Generated from Composed Stage of root layer /tmp/urdf_import_robot__um_98ze/usdex_robot/urde_biped.usdc
+
+
+Generated from Composed Stage of root layer /tmp/urdf_import_robot__um_98ze/temp_robot/robot.usd
+"""
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+over "urde_biped"
+{
+    over "Geometry"
+    {
+        over "base_link"
+        {
+            over "body_link" (
+                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsArticulationRootAPI", "NewtonArticulationRootAPI", "PhysicsMassAPI"]
+            )
+            {
+                bool newton:selfCollisionEnabled = 0
+                point3f physics:centerOfMass = (0, -0.00225, 0.01017)
+                float3 physics:diagonalInertia = (0.001, 0.04999507, 0.050004933)
+                float physics:mass = 2.234
+                quatf physics:principalAxes = (-0.38268346, 0.9238795, -0.0000015566525, -0.0000021863952)
+
+                over "left_hip" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (0.00262, 0, 0.04794)
+                    float3 physics:diagonalInertia = (0.00019951114, 0.00020044854, 0.00040004033)
+                    float physics:mass = 0.3847
+                    quatf physics:principalAxes = (0.65820086, -0.26269782, 0.6516739, 0.27033803)
+
+                    over "left_thigh" (
+                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                    )
+                    {
+                        point3f physics:centerOfMass = (0.0148, 0, -0.201)
+                        float3 physics:diagonalInertia = (0.00019987795, 0.008998811, 0.009001311)
+                        float physics:mass = 0.619
+                        quatf physics:principalAxes = (0.65464425, -0.26394054, 0.65726954, -0.26414597)
+
+                        over "left_shin" (
+                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                        )
+                        {
+                            point3f physics:centerOfMass = (-0.0136, 0, -0.2296)
+                            float3 physics:diagonalInertia = (0.0019997235, 0.0050000306, 0.006000246)
+                            float physics:mass = 0.542
+                            quatf physics:principalAxes = (0.7043367, -0.0016165646, 0.7098639, 0.0006949825)
+
+                            over "left_foot" (
+                                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                            )
+                            {
+                                point3f physics:centerOfMass = (0.0049, 0, -0.0351)
+                                float3 physics:diagonalInertia = (0.00009891951, 0.00020000037, 0.0020010802)
+                                float physics:mass = 0.233
+                                quatf physics:principalAxes = (0.71548176, -0.00072943536, 0.69863075, 0.0006638545)
+                            }
+                        }
+                    }
+                }
+
+                over "right_hip" (
+                    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                )
+                {
+                    point3f physics:centerOfMass = (-0.00262, 0, 0.04794)
+                    float3 physics:diagonalInertia = (0.00019946008, 0.00020047485, 0.00040006507)
+                    float physics:mass = 0.3847
+                    quatf physics:principalAxes = (0.65005887, -0.2628856, 0.6627984, 0.262703)
+
+                    over "right_thigh" (
+                        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                    )
+                    {
+                        point3f physics:centerOfMass = (-0.0139, 0, -0.201)
+                        float3 physics:diagonalInertia = (0.00019987795, 0.008998811, 0.009001311)
+                        float physics:mass = 0.619
+                        quatf physics:principalAxes = (0.65464425, -0.26394054, 0.65726954, -0.26414597)
+
+                        over "right_shin" (
+                            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                        )
+                        {
+                            point3f physics:centerOfMass = (0.01466, 0, -0.2296)
+                            float3 physics:diagonalInertia = (0.0019994867, 0.005, 0.006000513)
+                            float physics:mass = 0.542
+                            quatf physics:principalAxes = (0.7030909, 0.00004057821, 0.7111, 0.000008754975)
+
+                            over "right_foot" (
+                                prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+                            )
+                            {
+                                point3f physics:centerOfMass = (-0.00477, 0, -0.0351)
+                                float3 physics:diagonalInertia = (0.000098919714, 0.00020000018, 0.0020010802)
+                                float physics:mass = 0.233
+                                quatf physics:principalAxes = (0.6986309, 0.0004928123, 0.7154819, -0.0004535621)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    over "Physics"
+    {
+        def PhysicsRevoluteJoint "left_hip_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:maxForce = 10
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            prepend rel physics:body0 = </urde_biped/Geometry/base_link/body_link>
+            custom rel physics:body1
+            prepend rel physics:body1 = </urde_biped/Geometry/base_link/body_link/left_hip>
+            point3f physics:localPos0 = (-0.148, -0.0175, 0.01)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.70710677, 0.70710677, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -90
+            float physics:upperLimit = 90
+            custom float urdf:limit:effort = 10
+            custom float urdf:limit:velocity = 1
+        }
+
+        def PhysicsRevoluteJoint "right_hip_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:maxForce = 10
+            uniform token physics:axis = "Z"
+            custom rel physics:body0
+            prepend rel physics:body0 = </urde_biped/Geometry/base_link/body_link>
+            custom rel physics:body1
+            prepend rel physics:body1 = </urde_biped/Geometry/base_link/body_link/right_hip>
+            point3f physics:localPos0 = (0.148, -0.0175, 0.01)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.70710677, 0.70710677, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = 90
+            float physics:upperLimit = -90
+            custom float urdf:limit:effort = 10
+            custom float urdf:limit:velocity = 1
+        }
+
+        def PhysicsRevoluteJoint "left_thigh_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:maxForce = 10
+            uniform token physics:axis = "X"
+            custom rel physics:body0
+            prepend rel physics:body0 = </urde_biped/Geometry/base_link/body_link/left_hip>
+            custom rel physics:body1
+            prepend rel physics:body1 = </urde_biped/Geometry/base_link/body_link/left_hip/left_thigh>
+            point3f physics:localPos0 = (0.0175, 0, 0.051)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.70710677, -0.70710677, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -90
+            float physics:upperLimit = 90
+            custom float urdf:limit:effort = 10
+            custom float urdf:limit:velocity = 1
+        }
+
+        def PhysicsRevoluteJoint "right_thigh_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:maxForce = 10
+            uniform token physics:axis = "X"
+            custom rel physics:body0
+            prepend rel physics:body0 = </urde_biped/Geometry/base_link/body_link/right_hip>
+            custom rel physics:body1
+            prepend rel physics:body1 = </urde_biped/Geometry/base_link/body_link/right_hip/right_thigh>
+            point3f physics:localPos0 = (-0.0175, 0, 0.051)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (0.70710677, -0.70710677, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -90
+            float physics:upperLimit = 90
+            custom float urdf:limit:effort = 10
+            custom float urdf:limit:velocity = 1
+        }
+
+        def PhysicsRevoluteJoint "left_knee_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:maxForce = 10
+            uniform token physics:axis = "X"
+            custom rel physics:body0
+            prepend rel physics:body0 = </urde_biped/Geometry/base_link/body_link/left_hip/left_thigh>
+            custom rel physics:body1
+            prepend rel physics:body1 = </urde_biped/Geometry/base_link/body_link/left_hip/left_thigh/left_shin>
+            point3f physics:localPos0 = (-2.7755576e-17, -1.3877788e-17, -0.2885)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -90
+            float physics:upperLimit = 90
+            custom float urdf:limit:effort = 10
+            custom float urdf:limit:velocity = 1
+        }
+
+        def PhysicsRevoluteJoint "right_knee_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:maxForce = 10
+            uniform token physics:axis = "X"
+            custom rel physics:body0
+            prepend rel physics:body0 = </urde_biped/Geometry/base_link/body_link/right_hip/right_thigh>
+            custom rel physics:body1
+            prepend rel physics:body1 = </urde_biped/Geometry/base_link/body_link/right_hip/right_thigh/right_shin>
+            point3f physics:localPos0 = (2.7755576e-17, -1.3877788e-17, -0.2885)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -90
+            float physics:upperLimit = 90
+            custom float urdf:limit:effort = 10
+            custom float urdf:limit:velocity = 1
+        }
+
+        def PhysicsRevoluteJoint "left_ankle_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:maxForce = 10
+            uniform token physics:axis = "X"
+            custom rel physics:body0
+            prepend rel physics:body0 = </urde_biped/Geometry/base_link/body_link/left_hip/left_thigh/left_shin>
+            custom rel physics:body1
+            prepend rel physics:body1 = </urde_biped/Geometry/base_link/body_link/left_hip/left_thigh/left_shin/left_foot>
+            point3f physics:localPos0 = (-2.7755576e-17, 0, -0.2885)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -90
+            float physics:upperLimit = 90
+            custom float urdf:limit:effort = 10
+            custom float urdf:limit:velocity = 1
+        }
+
+        def PhysicsRevoluteJoint "right_ankle_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysicsJointStateAPI:angular"]
+        )
+        {
+            float drive:angular:physics:maxForce = 10
+            uniform token physics:axis = "X"
+            custom rel physics:body0
+            prepend rel physics:body0 = </urde_biped/Geometry/base_link/body_link/right_hip/right_thigh/right_shin>
+            custom rel physics:body1
+            prepend rel physics:body1 = </urde_biped/Geometry/base_link/body_link/right_hip/right_thigh/right_shin/right_foot>
+            point3f physics:localPos0 = (2.7755576e-17, 0, -0.2885)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+            float physics:lowerLimit = -90
+            float physics:upperLimit = 90
+            custom float urdf:limit:effort = 10
+            custom float urdf:limit:velocity = 1
+        }
+    }
+}
+
