@@ -6,8 +6,8 @@ Panels:
       Expanded:
         - /Global Options1
         - /Status1
-        - /RobotModel1
         - /TF1
+        - /RobotModel1
       Splitter Ratio: 0.5
     Tree Height: 1204
   - Class: rviz_common/Selection
@@ -49,6 +49,44 @@ Visualization Manager:
       Plane Cell Count: 10
       Reference Frame: <Fixed Frame>
       Value: true
+    - Class: rviz_default_plugins/TF
+      Enabled: true
+      Filter (blacklist): ""
+      Filter (whitelist): ""
+      Frame Timeout: 15
+      Frames:
+        All Enabled: true
+        base_link:
+          Value: true
+        hips_y:
+          Value: true
+        left_hip_x:
+          Value: true
+        left_hip_z:
+          Value: true
+        left_thigh:
+          Value: true
+        right_hip_x:
+          Value: true
+        right_hip_z:
+          Value: true
+      Marker Scale: 0.5
+      Name: TF
+      Show Arrows: true
+      Show Axes: true
+      Show Names: false
+      Tree:
+        base_link:
+          hips_y:
+            left_hip_z:
+              left_hip_x:
+                left_thigh:
+                  {}
+            right_hip_z:
+              right_hip_x:
+                {}
+      Update Interval: 0
+      Value: true
     - Alpha: 1
       Class: rviz_default_plugins/RobotModel
       Collision Enabled: false
@@ -71,16 +109,36 @@ Visualization Manager:
           Alpha: 1
           Show Axes: false
           Show Trail: false
-          Value: true
-        left_hip:
+        hips_y:
           Alpha: 1
           Show Axes: false
           Show Trail: false
           Value: true
-        world:
+        left_hip_x:
           Alpha: 1
           Show Axes: false
           Show Trail: false
+          Value: true
+        left_hip_z:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        left_thigh:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        right_hip_x:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
+        right_hip_z:
+          Alpha: 1
+          Show Axes: false
+          Show Trail: false
+          Value: true
       Mass Properties:
         Inertia: false
         Mass: false
@@ -89,35 +147,10 @@ Visualization Manager:
       Update Interval: 0
       Value: true
       Visual Enabled: true
-    - Class: rviz_default_plugins/TF
-      Enabled: true
-      Filter (blacklist): ""
-      Filter (whitelist): ""
-      Frame Timeout: 15
-      Frames:
-        All Enabled: true
-        base_link:
-          Value: true
-        left_hip:
-          Value: true
-        world:
-          Value: true
-      Marker Scale: 0.5
-      Name: TF
-      Show Arrows: true
-      Show Axes: true
-      Show Names: false
-      Tree:
-        world:
-          base_link:
-            left_hip:
-              {}
-      Update Interval: 0
-      Value: true
   Enabled: true
   Global Options:
     Background Color: 48; 48; 48
-    Fixed Frame: world
+    Fixed Frame: base_link
     Frame Rate: 30
   Name: root
   Tools:
@@ -160,25 +193,25 @@ Visualization Manager:
   Views:
     Current:
       Class: rviz_default_plugins/Orbit
-      Distance: 1.0992624759674072
+      Distance: 1.1195368766784668
       Enable Stereo Rendering:
         Stereo Eye Separation: 0.05999999865889549
         Stereo Focal Distance: 1
         Swap Stereo Eyes: false
         Value: false
       Focal Point:
-        X: 0.11899345368146896
-        Y: 0.02124771848320961
-        Z: -0.033606793731451035
+        X: 0
+        Y: 0
+        Z: 0
       Focal Shape Fixed Size: true
       Focal Shape Size: 0.05000000074505806
       Invert Z Axis: false
       Name: Current View
       Near Clip Distance: 0.009999999776482582
-      Pitch: 0.7053982019424438
+      Pitch: 0.09539816528558731
       Target Frame: <Fixed Frame>
       Value: Orbit (rviz)
-      Yaw: 5.14358377456665
+      Yaw: 5.963581085205078
     Saved: ~
 Window Geometry:
   Displays:
@@ -197,4 +230,4 @@ Window Geometry:
     collapsed: false
   Width: 2548
   X: 0
-  Y: 0
+  Y: 1080

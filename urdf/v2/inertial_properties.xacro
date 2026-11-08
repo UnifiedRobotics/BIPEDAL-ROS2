@@ -1,0 +1,134 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <xacro:property name="body_com" value="0 0 0.0867"/>
+    <xacro:property name="body_mass" value="1.815"/>
+    <xacro:property name="body_ixx" value="0.0134"/>
+    <xacro:property name="body_ixy" value="2.0e-5"/>
+    <xacro:property name="body_ixz" value="-1.6e-5"/>
+    <xacro:property name="body_iyy" value="0.0042"/>
+    <xacro:property name="body_iyz" value="6.0e-6"/>
+    <xacro:property name="body_izz" value="0.0104"/>
+
+    <xacro:property name="hips_y_com" value="0 0 -0.053"/>
+    <xacro:property name="hips_y_mass" value="4.383"/>
+    <xacro:property name="hips_y_ixx" value="0.05"/>
+    <xacro:property name="hips_y_ixy" value="2.0e-5"/>
+    <xacro:property name="hips_y_ixz" value="0"/>
+    <xacro:property name="hips_y_iyy" value="0.008"/>
+    <xacro:property name="hips_y_iyz" value="0"/>
+    <xacro:property name="hips_y_izz" value="0.048"/>
+
+    <xacro:property name="hip_z_com" value="0 0 0.0461"/>
+    <xacro:property name="hip_z_mass" value="0.401"/>
+    <xacro:property name="hip_z_ixx" value="4.0e-4"/>
+    <xacro:property name="hip_z_ixy" value="-1.287e-6"/>
+    <xacro:property name="hip_z_ixz" value="-4.186e-6"/>
+    <xacro:property name="hip_z_iyy" value="3.0e-4"/>
+    <xacro:property name="hip_z_iyz" value="7.93e-7"/>
+    <xacro:property name="hip_z_izz" value="2.0e-4"/>
+
+    <xacro:property name="hip_x_com" value="0 0 0.048"/>
+    <xacro:property name="hip_x_mass" value="0.385"/>
+    <xacro:property name="hip_x_ixx" value="4.0e-4"/>
+    <xacro:property name="hip_x_ixy" value="-1.305e-6"/>
+    <xacro:property name="hip_x_ixz" value="-2.636e-6"/>
+    <xacro:property name="hip_x_iyy" value="2.05e-4"/>
+    <xacro:property name="hip_x_iyz" value="4.652e-7"/>
+    <xacro:property name="hip_x_izz" value="2.05e-4"/>
+
+    <xacro:property name="left_thigh_com" value="-0.0161 0.0015 -0.231"/>
+    <xacro:property name="left_thigh_mass" value="0.5602"/>
+    <xacro:property name="left_thigh_ixx" value="6.0e-3"/>
+    <xacro:property name="left_thigh_ixy" value="-9.668e-7"/>
+    <xacro:property name="left_thigh_ixz" value="-4.256e-5"/>
+    <xacro:property name="left_thigh_iyy" value="6.0e-3"/>
+    <xacro:property name="left_thigh_iyz" value="5.134e-5"/>
+    <xacro:property name="left_thigh_izz" value="2.0e-4"/>
+
+    <xacro:property name="right_thigh_com" value="-0.0154 -0.0030 -0.231"/>
+    <xacro:property name="right_thigh_mass" value="0.5602"/>
+    <xacro:property name="right_thigh_ixx" value="6.0e-3"/>
+    <xacro:property name="right_thigh_ixy" value="-1.546e-6"/>
+    <xacro:property name="right_thigh_ixz" value="-2.263e-5"/>
+    <xacro:property name="right_thigh_iyy" value="6.0e-3"/>
+    <xacro:property name="right_thigh_iyz" value="-8.619e-5"/>
+    <xacro:property name="right_thigh_izz" value="2.0e-4"/>
+
+    <xacro:property name="shin_com" value="-0.0142 -0.0003 -0.231"/>
+    <xacro:property name="shin_mass" value="0.5602"/>
+    <xacro:property name="shin_ixx" value="6.0e-3"/>
+    <xacro:property name="shin_ixy" value="-1.227e-6"/>
+    <xacro:property name="shin_ixz" value="1.858e-5"/>
+    <xacro:property name="shin_iyy" value="6.0e-3"/>
+    <xacro:property name="shin_iyz" value="-1.003e-5"/>
+    <xacro:property name="shin_izz" value="2.0e-4"/>
+
+    <xacro:property name="foot_com" value="-0.00594 0 -0.0416"/>
+    <xacro:property name="foot_mass" value="0.2581"/>
+    <xacro:property name="foot_ixx" value="3.0e-4"/>
+    <xacro:property name="foot_ixy" value="-1.24e-10"/>
+    <xacro:property name="foot_ixz" value="5.027e-5"/>
+    <xacro:property name="foot_iyy" value="3.0e-4"/>
+    <xacro:property name="foot_iyz" value="1.386e-9"/>
+    <xacro:property name="foot_izz" value="2.0e-4"/>
+
+    <xacro:macro name="link_inertial" params="xyz mass ixx ixy ixz iyy iyz izz">
+        <inertial>
+            <origin xyz="${xyz}"/>
+            <mass value="${mass}"/>
+            <inertia ixx="${ixx}" ixy="${ixy}" ixz="${ixz}"
+                     iyx="${ixy}" iyy="${iyy}" iyz="${iyz}"
+                     izx="${ixz}" izy="${iyz}" izz="${izz}"/>
+        </inertial>
+    </xacro:macro>
+
+    <xacro:macro name="body_inertia">
+        <xacro:link_inertial xyz="${body_com}" mass="${body_mass}"
+                             ixx="${body_ixx}" ixy="${body_ixy}" ixz="${body_ixz}"
+                             iyy="${body_iyy}" iyz="${body_iyz}" izz="${body_izz}"/>
+    </xacro:macro>
+
+    <xacro:macro name="hips_y_inertia">
+        <xacro:link_inertial xyz="${hips_y_com}" mass="${hips_y_mass}"
+                             ixx="${hips_y_ixx}" ixy="${hips_y_ixy}" ixz="${hips_y_ixz}"
+                             iyy="${hips_y_iyy}" iyz="${hips_y_iyz}" izz="${hips_y_izz}"/>
+    </xacro:macro>
+
+    <xacro:macro name="hip_z_inertia">
+        <xacro:link_inertial xyz="${hip_z_com}" mass="${hip_z_mass}"
+                             ixx="${hip_z_ixx}" ixy="${hip_z_ixy}" ixz="${hip_z_ixz}"
+                             iyy="${hip_z_iyy}" iyz="${hip_z_iyz}" izz="${hip_z_izz}"/>
+    </xacro:macro>
+
+    <xacro:macro name="hip_x_inertia">
+        <xacro:link_inertial xyz="${hip_x_com}" mass="${hip_x_mass}"
+                             ixx="${hip_x_ixx}" ixy="${hip_x_ixy}" ixz="${hip_x_ixz}"
+                             iyy="${hip_x_iyy}" iyz="${hip_x_iyz}" izz="${hip_x_izz}"/>
+    </xacro:macro>
+
+    <xacro:macro name="left_thigh_inertia">
+        <xacro:link_inertial xyz="${left_thigh_com}" mass="${left_thigh_mass}"
+                             ixx="${left_thigh_ixx}" ixy="${left_thigh_ixy}" ixz="${left_thigh_ixz}"
+                             iyy="${left_thigh_iyy}" iyz="${left_thigh_iyz}" izz="${left_thigh_izz}"/>
+    </xacro:macro>
+
+    <xacro:macro name="right_thigh_inertia">
+        <xacro:link_inertial xyz="${right_thigh_com}" mass="${right_thigh_mass}"
+                             ixx="${right_thigh_ixx}" ixy="${right_thigh_ixy}" ixz="${right_thigh_ixz}"
+                             iyy="${right_thigh_iyy}" iyz="${right_thigh_iyz}" izz="${right_thigh_izz}"/>
+    </xacro:macro>
+
+    <xacro:macro name="shin_inertia">
+        <xacro:link_inertial xyz="${shin_com}" mass="${shin_mass}"
+                             ixx="${shin_ixx}" ixy="${shin_ixy}" ixz="${shin_ixz}"
+                             iyy="${shin_iyy}" iyz="${shin_iyz}" izz="${shin_izz}"/>
+    </xacro:macro>
+
+    <xacro:macro name="foot_inertia">
+        <xacro:link_inertial xyz="${foot_com}" mass="${foot_mass}"
+                             ixx="${foot_ixx}" ixy="${foot_ixy}" ixz="${foot_ixz}"
+                             iyy="${foot_iyy}" iyz="${foot_iyz}" izz="${foot_izz}"/>
+    </xacro:macro>
+
+</robot>
