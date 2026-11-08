@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <link name="imu">
+        <visual>
+            <origin xyz="0 0 0"/>
+            <geometry>
+                <mesh filename="package://${package_name}/meshes/v2/tm151.stl" scale="${scale}"/>
+            </geometry>
+            <material name="grey"/>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0"/>
+            <geometry>
+                <mesh filename="package://${package_name}/meshes/v2/tm151.stl" scale="${scale}"/>
+            </geometry>
+        </collision>
+        <!-- <xacro:imu_inertia/> -->
+    </link>
+
+    <joint name="imu_joint" type="fixed">
+        <parent link="body"/>
+        <child link="imu"/>
+        <origin xyz="0 0 0.163" rpy="0 0 0"/>
+    </joint>
+
+</robot>

@@ -352,6 +352,27 @@
     <axis xyz="-1 0 0"/>
     <limit effort="10" lower="-1.5707963267948966" upper="1.5707963267948966" velocity="1"/>
   </joint>
+  <link name="imu">
+    <visual>
+      <origin xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="package://urde_biped/meshes/v2/tm151.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="grey"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="package://urde_biped/meshes/v2/tm151.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+    <!-- <xacro:imu_inertia/> -->
+  </link>
+  <joint name="imu_joint" type="fixed">
+    <parent link="body"/>
+    <child link="imu"/>
+    <origin rpy="0 0 0" xyz="0 0 0.163"/>
+  </joint>
   <!-- <xacro:include filename="ros2_control.xacro"/> -->
   <!-- XACRO to handle multiple ros2_control hardware_interface plugins -->
   <!-- <xacro:ros2_control HW_mode="$(arg HW_mode)" cmd_mode="$(arg cmd_mode)"/> -->
