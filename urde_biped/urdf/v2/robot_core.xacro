@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
-    
+   
     <material name="grey">
         <color rgba="0.5 0.5 0.5 1"/>
     </material>
@@ -11,6 +11,12 @@
 
     <xacro:property name="scale" value="0.001 0.001 0.001"/>
     <xacro:property name="package_name" value="urde_biped"/>
+
+    <!-- Actuator limits: effort in N*m, velocity in rad/s -->
+    <xacro:property name="steadwin_effort" value="21"/>
+    <xacro:property name="steadwin_velocity" value="30"/>
+    <xacro:property name="cubemars_effort" value="120"/>
+    <xacro:property name="cubemars_velocity" value="30"/>
 
     <!-- ****************************************************************************************** -->
     <!-- ***************************************** Base ******************************************* -->
@@ -65,60 +71,6 @@
     </joint>
 
     <!-- ****************************************************************************************** -->
-    <!-- ***************************************** Left Hip *************************************** -->
-    <!-- ****************************************************************************************** -->
-
-    <link name="left_hip_z">
-        <visual>
-            <origin xyz="0 0 0"/>
-            <geometry>
-                <mesh filename="package://${package_name}/meshes/v2/hip_z.stl" scale="${scale}"/>
-            </geometry>
-            <material name="black"/>
-        </visual>
-        <collision>
-            <origin xyz="0 0 0"/>
-            <geometry>
-                <mesh filename="package://${package_name}/meshes/v2/hip_z.stl" scale="${scale}"/>
-            </geometry>
-        </collision>
-        <xacro:hip_z_inertia/>
-    </link>
-
-    <link name="left_hip_x">
-        <visual>
-            <origin xyz="0 0 0"/>
-            <geometry>
-                <mesh filename="package://${package_name}/meshes/v2/hip_x.stl" scale="${scale}"/>
-            </geometry>
-            <material name="black"/>
-        </visual>
-        <collision>
-            <origin xyz="0 0 0"/>
-            <geometry>
-                <mesh filename="package://${package_name}/meshes/v2/hip_x.stl" scale="${scale}"/>
-            </geometry>
-        </collision>
-        <xacro:hip_x_inertia/>
-    </link>
-
-    <joint name="left_hip_y_joint" type="revolute">
-        <parent link="hips_y"/>
-        <child link="left_hip_z"/>
-        <origin xyz="0.0 -0.1225 -0.0623" rpy="0 ${pi/2} -${pi/2}"/>
-        <axis xyz="0 0 -1"/>
-        <limit lower="${-pi/2}" upper="${pi/2}" effort="10" velocity="1"/>
-    </joint>
-
-    <joint name="left_hip_z_joint" type="revolute">
-        <parent link="left_hip_z"/>
-        <child link="left_hip_x"/>
-        <origin xyz="0.0175 0.0 0.051" rpy="${pi/2} 0 ${pi/2}"/>
-        <axis xyz="0 0 1"/>
-        <limit lower="${-pi/2}" upper="${pi/2}" effort="10" velocity="1"/>
-    </joint>
-
-    <!-- ****************************************************************************************** -->
     <!-- ***************************************** Right Hip *************************************** -->
     <!-- ****************************************************************************************** -->
 
@@ -159,24 +111,79 @@
     <joint name="right_hip_y_joint" type="revolute">
         <parent link="hips_y"/>
         <child link="right_hip_z"/>
-        <origin xyz="0.0 0.1225 -0.0623" rpy="0 ${pi/2} ${pi/2}"/>
-        <axis xyz="0 0 1"/>
-        <limit lower="${-pi/2}" upper="${pi/2}" effort="10" velocity="1"/>
+        <origin xyz="0.0 -0.1225 -0.0623" rpy="0 ${pi/2} -${pi/2}"/>
+        <axis xyz="0 0 -1"/>
+        <limit lower="${-pi/2}" upper="${pi/2}" effort="${cubemars_effort}" velocity="${cubemars_velocity}"/>
     </joint>
 
     <joint name="right_hip_z_joint" type="revolute">
         <parent link="right_hip_z"/>
         <child link="right_hip_x"/>
-        <origin xyz="0.0175 0.0 0.051" rpy="-${pi/2} 0 -${pi/2}"/>
-        <axis xyz="0 0 -1"/>
-        <limit lower="${-pi/2}" upper="${pi/2}" effort="10" velocity="1"/>
+        <origin xyz="0.0175 0.0 0.051" rpy="${pi/2} 0 ${pi/2}"/>
+        <axis xyz="0 0 1"/>
+        <limit lower="${-pi/2}" upper="${pi/2}" effort="${steadwin_effort}" velocity="${steadwin_velocity}"/>
     </joint>
 
     <!-- ****************************************************************************************** -->
-    <!-- ***************************************** Left Leg *************************************** -->
+    <!-- ***************************************** Left Hip *************************************** -->
     <!-- ****************************************************************************************** -->
 
-    <link name="left_thigh">
+    <link name="left_hip_z">
+        <visual>
+            <origin xyz="0 0 0"/>
+            <geometry>
+                <mesh filename="package://${package_name}/meshes/v2/hip_z.stl" scale="${scale}"/>
+            </geometry>
+            <material name="black"/>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0"/>
+            <geometry>
+                <mesh filename="package://${package_name}/meshes/v2/hip_z.stl" scale="${scale}"/>
+            </geometry>
+        </collision>
+        <xacro:hip_z_inertia/>
+    </link>
+
+    <link name="left_hip_x">
+        <visual>
+            <origin xyz="0 0 0"/>
+            <geometry>
+                <mesh filename="package://${package_name}/meshes/v2/hip_x.stl" scale="${scale}"/>
+            </geometry>
+            <material name="black"/>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0"/>
+            <geometry>
+                <mesh filename="package://${package_name}/meshes/v2/hip_x.stl" scale="${scale}"/>
+            </geometry>
+        </collision>
+        <xacro:hip_x_inertia/>
+    </link>
+
+    <joint name="left_hip_y_joint" type="revolute">
+        <parent link="hips_y"/>
+        <child link="left_hip_z"/>
+        <origin xyz="0.0 0.1225 -0.0623" rpy="0 ${pi/2} ${pi/2}"/>
+        <axis xyz="0 0 1"/>
+        <limit lower="${-pi/2}" upper="${pi/2}" effort="${cubemars_effort}" velocity="${cubemars_velocity}"/>
+    </joint>
+
+    <joint name="left_hip_z_joint" type="revolute">
+        <parent link="left_hip_z"/>
+        <child link="left_hip_x"/>
+        <origin xyz="0.0175 0.0 0.051" rpy="-${pi/2} 0 -${pi/2}"/>
+        <axis xyz="0 0 -1"/>
+        <limit lower="${-pi/2}" upper="${pi/2}" effort="${steadwin_effort}" velocity="${steadwin_velocity}"/>
+    </joint>
+
+    <!-- ****************************************************************************************** -->
+    <!-- ***************************************** Right Leg *************************************** -->
+    <!-- ****************************************************************************************** -->
+
+    <!-- Physically the right leg: the mesh and inertia names predate the left/right swap. -->
+    <link name="right_thigh">
         <visual>
             <origin xyz="0 0 0"/>
             <geometry>
@@ -191,60 +198,6 @@
             </geometry>
         </collision>
         <xacro:left_thigh_inertia/>
-    </link>
-
-    <link name="left_shin">
-        <visual>
-            <origin xyz="0 0 0"/>
-            <geometry>
-                <mesh filename="package://${package_name}/meshes/v2/shin.stl" scale="${scale}"/>
-            </geometry>
-            <material name="grey"/>
-        </visual>
-        <collision>
-            <origin xyz="0 0 0"/>
-            <geometry>
-                <mesh filename="package://${package_name}/meshes/v2/shin.stl" scale="${scale}"/>
-            </geometry>
-        </collision>
-        <xacro:shin_inertia/>
-    </link>
-
-    <joint name="left_hip_x_joint" type="revolute">
-        <parent link="left_hip_x"/>
-        <child link="left_thigh"/>
-        <origin xyz="0.0175 0.0 0.051" rpy="${pi} 0 ${pi}"/>
-        <axis xyz="1 0 0"/>
-        <limit lower="${-pi/2}" upper="${pi/2}" effort="10" velocity="1"/>
-    </joint>
-
-    <joint name="left_knee_joint" type="revolute">
-        <parent link="left_thigh"/>
-        <child link="left_shin"/>
-        <origin xyz="-0.016 -0.0175 -0.29044" rpy="0 0 ${pi/2}"/>
-        <axis xyz="-1 0 0"/>
-        <limit lower="${-pi/2}" upper="${pi/2}" effort="10" velocity="1"/>
-    </joint>
-
-    <!-- ****************************************************************************************** -->
-    <!-- ***************************************** Right Leg ************************************** -->
-    <!-- ****************************************************************************************** -->
-
-    <link name="right_thigh">
-        <visual>
-            <origin xyz="0 0 0"/>
-            <geometry>
-                <mesh filename="package://${package_name}/meshes/v2/right_thigh.stl" scale="${scale}"/>
-            </geometry>
-            <material name="grey"/>
-        </visual>
-        <collision>
-            <origin xyz="0 0 0"/>
-            <geometry>
-                <mesh filename="package://${package_name}/meshes/v2/right_thigh.stl" scale="${scale}"/>
-            </geometry>
-        </collision>
-        <xacro:right_thigh_inertia/>
     </link>
 
     <link name="right_shin">
@@ -268,50 +221,75 @@
         <parent link="right_hip_x"/>
         <child link="right_thigh"/>
         <origin xyz="0.0175 0.0 0.051" rpy="${pi} 0 ${pi}"/>
-        <axis xyz="-1 0 0"/>
-        <limit lower="${-pi/2}" upper="${pi/2}" effort="10" velocity="1"/>
+        <axis xyz="1 0 0"/>
+        <limit lower="${-pi/2}" upper="${pi/2}" effort="${steadwin_effort}" velocity="${steadwin_velocity}"/>
     </joint>
 
     <joint name="right_knee_joint" type="revolute">
         <parent link="right_thigh"/>
         <child link="right_shin"/>
-        <origin xyz="-0.016 0.0175 -0.29044" rpy="0 0 -${pi/2}"/>
-        <axis xyz="1 0 0"/>
-        <limit lower="${-pi/2}" upper="${pi/2}" effort="10" velocity="1"/>
+        <origin xyz="-0.016 -0.0175 -0.29044" rpy="0 0 ${pi/2}"/>
+        <axis xyz="-1 0 0"/>
+        <limit lower="${-pi/2}" upper="${pi/2}" effort="${steadwin_effort}" velocity="${steadwin_velocity}"/>
     </joint>
 
     <!-- ****************************************************************************************** -->
-    <!-- ***************************************** Left foot ************************************** -->
+    <!-- ***************************************** Left Leg ************************************** -->
     <!-- ****************************************************************************************** -->
 
-    <link name="left_foot">
+    <!-- Physically the left leg: the mesh and inertia names predate the left/right swap. -->
+    <link name="left_thigh">
         <visual>
             <origin xyz="0 0 0"/>
             <geometry>
-                <mesh filename="package://${package_name}/meshes/v2/foot.stl" scale="${scale}"/>
+                <mesh filename="package://${package_name}/meshes/v2/right_thigh.stl" scale="${scale}"/>
             </geometry>
-            <material name="black"/>
+            <material name="grey"/>
         </visual>
         <collision>
             <origin xyz="0 0 0"/>
             <geometry>
-                <mesh filename="package://${package_name}/meshes/v2/foot.stl" scale="${scale}"/>
+                <mesh filename="package://${package_name}/meshes/v2/right_thigh.stl" scale="${scale}"/>
             </geometry>
         </collision>
-        <xacro:foot_inertia/>
+        <xacro:right_thigh_inertia/>
     </link>
 
-    <joint name="left_ankle_joint" type="revolute">
-        <parent link="left_shin"/>
-        <child link="left_foot"/>
-        <origin xyz="0.0015 0.0 -0.2905" rpy="0 0 ${pi}"/>
-        <axis xyz="1 0 0"/>
-        <limit lower="${-pi/2}" upper="${pi/2}" effort="10" velocity="1"/>
+    <link name="left_shin">
+        <visual>
+            <origin xyz="0 0 0"/>
+            <geometry>
+                <mesh filename="package://${package_name}/meshes/v2/shin.stl" scale="${scale}"/>
+            </geometry>
+            <material name="grey"/>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0"/>
+            <geometry>
+                <mesh filename="package://${package_name}/meshes/v2/shin.stl" scale="${scale}"/>
+            </geometry>
+        </collision>
+        <xacro:shin_inertia/>
+    </link>
+
+    <joint name="left_hip_x_joint" type="revolute">
+        <parent link="left_hip_x"/>
+        <child link="left_thigh"/>
+        <origin xyz="0.0175 0.0 0.051" rpy="${pi} 0 ${pi}"/>
+        <axis xyz="-1 0 0"/>
+        <limit lower="${-pi/2}" upper="${pi/2}" effort="${steadwin_effort}" velocity="${steadwin_velocity}"/>
     </joint>
 
+    <joint name="left_knee_joint" type="revolute">
+        <parent link="left_thigh"/>
+        <child link="left_shin"/>
+        <origin xyz="-0.016 0.0175 -0.29044" rpy="0 0 -${pi/2}"/>
+        <axis xyz="1 0 0"/>
+        <limit lower="${-pi/2}" upper="${pi/2}" effort="${steadwin_effort}" velocity="${steadwin_velocity}"/>
+    </joint>
 
     <!-- ****************************************************************************************** -->
-    <!-- ***************************************** Right foot ************************************* -->
+    <!-- ***************************************** Right foot ************************************** -->
     <!-- ****************************************************************************************** -->
 
     <link name="right_foot">
@@ -335,8 +313,38 @@
         <parent link="right_shin"/>
         <child link="right_foot"/>
         <origin xyz="0.0015 0.0 -0.2905" rpy="0 0 ${pi}"/>
+        <axis xyz="1 0 0"/>
+        <limit lower="${-pi/2}" upper="${pi/2}" effort="${steadwin_effort}" velocity="${steadwin_velocity}"/>
+    </joint>
+
+
+    <!-- ****************************************************************************************** -->
+    <!-- ***************************************** Left foot ************************************* -->
+    <!-- ****************************************************************************************** -->
+
+    <link name="left_foot">
+        <visual>
+            <origin xyz="0 0 0"/>
+            <geometry>
+                <mesh filename="package://${package_name}/meshes/v2/foot.stl" scale="${scale}"/>
+            </geometry>
+            <material name="black"/>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0"/>
+            <geometry>
+                <mesh filename="package://${package_name}/meshes/v2/foot.stl" scale="${scale}"/>
+            </geometry>
+        </collision>
+        <xacro:foot_inertia/>
+    </link>
+
+    <joint name="left_ankle_joint" type="revolute">
+        <parent link="left_shin"/>
+        <child link="left_foot"/>
+        <origin xyz="0.0015 0.0 -0.2905" rpy="0 0 ${pi}"/>
         <axis xyz="-1 0 0"/>
-        <limit lower="${-pi/2}" upper="${pi/2}" effort="10" velocity="1"/>
+        <limit lower="${-pi/2}" upper="${pi/2}" effort="${steadwin_effort}" velocity="${steadwin_velocity}"/>
     </joint>
 
 </robot>
