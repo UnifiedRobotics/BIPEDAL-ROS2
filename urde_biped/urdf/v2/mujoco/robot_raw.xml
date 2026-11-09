@@ -34,22 +34,22 @@
         <geom quat="1 0 0 0" type="mesh" rgba="0.1 0.1 0.1 1" mesh="hip_z"/>
         <body name="right_hip_x" pos="0.0175 0 0.051" quat="0.5 0.5 0.5 0.5">
           <inertial pos="0 0 0.048" quat="0.926701 0.375724 0.00500626 -0.00565675" mass="0.385" diaginertia="0.000400044 0.000205425 0.00020453"/>
-          <joint name="right_hip_z_joint" range="-1.5708 1.5708" actuatorfrcrange="-21 21"/>
+          <joint name="right_hip_z_joint" range="-0.785398 1.5708" actuatorfrcrange="-21 21"/>
           <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.1 0.1 0.1 1" density="0" mesh="hip_x"/>
           <geom type="mesh" rgba="0.1 0.1 0.1 1" mesh="hip_x"/>
           <body name="right_thigh" pos="0.0175 0 0.051" quat="0 0 1 0">
             <inertial pos="-0.0161 0.0015 -0.231" quat="0.394849 0.00511657 -0.00261677 0.918728" mass="0.5602" diaginertia="0.00600173 0.00599904 0.000199233"/>
-            <joint name="right_hip_x_joint" range="-1.5708 1.5708" actuatorfrcrange="-21 21" axis="1 0 0"/>
+            <joint name="right_hip_x_joint" range="-0.314159 1.5708" actuatorfrcrange="-21 21" axis="1 0 0"/>
             <geom pos="0 0 0" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="left_thigh"/>
             <geom pos="0 0 0" quat="1 0 0 0" type="mesh" mesh="left_thigh"/>
             <body name="right_shin" pos="-0.016 -0.0175 -0.29044" quat="0.707107 0 0 0.707107">
               <inertial pos="-0.0142 -0.0003 -0.231" quat="0.925472 -0.000193215 -0.00180956 -0.378812" mass="0.5602" diaginertia="0.0060013 0.00599878 0.000199923"/>
-              <joint name="right_knee_joint" range="-1.5708 1.5708" actuatorfrcrange="-21 21" axis="-1 0 0"/>
+              <joint name="right_knee_joint" range="-2.0944 2.0944" actuatorfrcrange="-21 21" axis="-1 0 0"/>
               <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="shin"/>
               <geom quat="1 0 0 0" type="mesh" mesh="shin"/>
               <body name="right_foot" pos="0.0015 0 -0.2905" quat="0 0 0 1">
                 <inertial pos="-0.00594 0 -0.0416" quat="0.980654 3.42775e-06 -0.195751 1.08715e-05" mass="0.2581" diaginertia="0.000320902 0.0003 0.000179098"/>
-                <joint name="right_ankle_joint" range="-1.5708 1.5708" actuatorfrcrange="-21 21" axis="1 0 0"/>
+                <joint name="right_ankle_joint" range="-0.785398 0.785398" actuatorfrcrange="-21 21" axis="1 0 0"/>
                 <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.1 0.1 0.1 1" density="0" mesh="foot"/>
                 <geom type="mesh" rgba="0.1 0.1 0.1 1" mesh="foot"/>
               </body>
@@ -64,22 +64,22 @@
         <geom quat="1 0 0 0" type="mesh" rgba="0.1 0.1 0.1 1" mesh="hip_z"/>
         <body name="left_hip_x" pos="0.0175 0 0.051" quat="0.5 -0.5 0.5 -0.5">
           <inertial pos="0 0 0.048" quat="0.926701 0.375724 0.00500626 -0.00565675" mass="0.385" diaginertia="0.000400044 0.000205425 0.00020453"/>
-          <joint name="left_hip_z_joint" range="-1.5708 1.5708" actuatorfrcrange="-21 21" axis="0 0 -1"/>
+          <joint name="left_hip_z_joint" range="-0.785398 1.5708" actuatorfrcrange="-21 21" axis="0 0 -1"/>
           <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.1 0.1 0.1 1" density="0" mesh="hip_x"/>
           <geom type="mesh" rgba="0.1 0.1 0.1 1" mesh="hip_x"/>
           <body name="left_thigh" pos="0.0175 0 0.051" quat="0 0 1 0">
             <inertial pos="-0.0154 -0.003 -0.231" quat="0.485692 -0.00190149 0.00744143 0.874096" mass="0.5602" diaginertia="0.00600203 0.00599934 0.000198631"/>
-            <joint name="left_hip_x_joint" range="-1.5708 1.5708" actuatorfrcrange="-21 21" axis="-1 0 0"/>
+            <joint name="left_hip_x_joint" range="-0.314159 1.5708" actuatorfrcrange="-21 21" axis="-1 0 0"/>
             <geom pos="0 0 0" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="right_thigh"/>
             <geom pos="0 0 0" quat="1 0 0 0" type="mesh" mesh="right_thigh"/>
             <body name="left_shin" pos="-0.016 0.0175 -0.29044" quat="0.707107 0 0 -0.707107">
               <inertial pos="-0.0142 -0.0003 -0.231" quat="0.925472 -0.000193215 -0.00180956 -0.378812" mass="0.5602" diaginertia="0.0060013 0.00599878 0.000199923"/>
-              <joint name="left_knee_joint" range="-1.5708 1.5708" actuatorfrcrange="-21 21" axis="1 0 0"/>
+              <joint name="left_knee_joint" range="-2.0944 2.0944" actuatorfrcrange="-21 21" axis="1 0 0"/>
               <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" density="0" mesh="shin"/>
               <geom quat="1 0 0 0" type="mesh" mesh="shin"/>
               <body name="left_foot" pos="0.0015 0 -0.2905" quat="0 0 0 1">
                 <inertial pos="-0.00594 0 -0.0416" quat="0.980654 3.42775e-06 -0.195751 1.08715e-05" mass="0.2581" diaginertia="0.000320902 0.0003 0.000179098"/>
-                <joint name="left_ankle_joint" range="-1.5708 1.5708" actuatorfrcrange="-21 21" axis="-1 0 0"/>
+                <joint name="left_ankle_joint" range="-0.785398 0.785398" actuatorfrcrange="-21 21" axis="-1 0 0"/>
                 <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.1 0.1 0.1 1" density="0" mesh="foot"/>
                 <geom type="mesh" rgba="0.1 0.1 0.1 1" mesh="foot"/>
               </body>

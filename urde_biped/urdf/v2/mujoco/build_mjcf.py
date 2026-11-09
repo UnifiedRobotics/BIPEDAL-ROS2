@@ -84,6 +84,9 @@ def add_scene_and_free_base():
     base = world.find(f"body[@name='{ROOT_LINK}']")
     assert base is not None, f"{ROOT_LINK} is not a direct child of worldbody"
     base.insert(0, ET.Element("freejoint", name="root"))
+    # MuJoCo omits the default axis when saving, but GMR's kinematics parser requires it.
+    for joint in root.iter("joint"):
+        joint.set("axis", joint.get("axis", "0 0 1"))
 
     world_children = list(scene.find("worldbody"))
     for i, element in enumerate(world_children):

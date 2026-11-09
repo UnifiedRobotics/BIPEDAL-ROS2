@@ -106,7 +106,7 @@
     <child link="right_hip_x"/>
     <origin rpy="1.5707963267948966 0 1.5707963267948966" xyz="0.0175 0.0 0.051"/>
     <axis xyz="0 0 1"/>
-    <limit effort="21" lower="-1.5707963267948966" upper="1.5707963267948966" velocity="30"/>
+    <limit effort="21" lower="-0.7853981633974483" upper="1.5707963267948966" velocity="30"/>
   </joint>
   <link name="left_hip_z">
     <visual>
@@ -160,7 +160,7 @@
     <child link="left_hip_x"/>
     <origin rpy="-1.5707963267948966 0 -1.5707963267948966" xyz="0.0175 0.0 0.051"/>
     <axis xyz="0 0 -1"/>
-    <limit effort="21" lower="-1.5707963267948966" upper="1.5707963267948966" velocity="30"/>
+    <limit effort="21" lower="-0.7853981633974483" upper="1.5707963267948966" velocity="30"/>
   </joint>
   <link name="right_thigh">
     <visual>
@@ -207,14 +207,14 @@
     <child link="right_thigh"/>
     <origin rpy="3.141592653589793 0 3.141592653589793" xyz="0.0175 0.0 0.051"/>
     <axis xyz="1 0 0"/>
-    <limit effort="21" lower="-1.5707963267948966" upper="1.5707963267948966" velocity="30"/>
+    <limit effort="21" lower="-0.3141592653589793" upper="1.5707963267948966" velocity="30"/>
   </joint>
   <joint name="right_knee_joint" type="revolute">
     <parent link="right_thigh"/>
     <child link="right_shin"/>
     <origin rpy="0 0 1.5707963267948966" xyz="-0.016 -0.0175 -0.29044"/>
     <axis xyz="-1 0 0"/>
-    <limit effort="21" lower="-1.5707963267948966" upper="1.5707963267948966" velocity="30"/>
+    <limit effort="21" lower="-2.0943951023931953" upper="2.0943951023931953" velocity="30"/>
   </joint>
   <link name="left_thigh">
     <visual>
@@ -261,14 +261,14 @@
     <child link="left_thigh"/>
     <origin rpy="3.141592653589793 0 3.141592653589793" xyz="0.0175 0.0 0.051"/>
     <axis xyz="-1 0 0"/>
-    <limit effort="21" lower="-1.5707963267948966" upper="1.5707963267948966" velocity="30"/>
+    <limit effort="21" lower="-0.3141592653589793" upper="1.5707963267948966" velocity="30"/>
   </joint>
   <joint name="left_knee_joint" type="revolute">
     <parent link="left_thigh"/>
     <child link="left_shin"/>
     <origin rpy="0 0 -1.5707963267948966" xyz="-0.016 0.0175 -0.29044"/>
     <axis xyz="1 0 0"/>
-    <limit effort="21" lower="-1.5707963267948966" upper="1.5707963267948966" velocity="30"/>
+    <limit effort="21" lower="-2.0943951023931953" upper="2.0943951023931953" velocity="30"/>
   </joint>
   <link name="right_foot">
     <visual>
@@ -295,7 +295,7 @@
     <child link="right_foot"/>
     <origin rpy="0 0 3.141592653589793" xyz="0.0015 0.0 -0.2905"/>
     <axis xyz="1 0 0"/>
-    <limit effort="21" lower="-1.5707963267948966" upper="1.5707963267948966" velocity="30"/>
+    <limit effort="21" lower="-0.7853981633974483" upper="0.7853981633974483" velocity="30"/>
   </joint>
   <link name="left_foot">
     <visual>
@@ -322,7 +322,7 @@
     <child link="left_foot"/>
     <origin rpy="0 0 3.141592653589793" xyz="0.0015 0.0 -0.2905"/>
     <axis xyz="-1 0 0"/>
-    <limit effort="21" lower="-1.5707963267948966" upper="1.5707963267948966" velocity="30"/>
+    <limit effort="21" lower="-0.7853981633974483" upper="0.7853981633974483" velocity="30"/>
   </joint>
   <link name="imu">
     <visual>
