@@ -27,14 +27,5 @@ def generate_launch_description():
     )
 
     return LaunchDescription([
-        # DeclareLaunchArgument(
-        #     'HW_mode',
-        #     default_value='mock',
-        #     description='Options : mock, real, gazebo'),
-        # DeclareLaunchArgument(
-        #     'cmd_mode',
-        #     default_value='position',
-        #     description='choose between position and speed control'),
-
         node_robot_state_publisher
     ])

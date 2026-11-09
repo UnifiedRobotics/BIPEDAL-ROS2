@@ -12,7 +12,7 @@
     <xacro:property name="scale" value="0.001 0.001 0.001"/>
     <xacro:property name="package_name" value="urde_biped"/>
 
-    <!-- Actuator limits: effort in N*m, velocity in rad/s -->
+    <!-- Actuator limits - effort in N*m, velocity in rad/s -->
     <xacro:property name="steadwin_effort" value="21"/>
     <xacro:property name="steadwin_velocity" value="30"/>
     <xacro:property name="cubemars_effort" value="120"/>
@@ -121,7 +121,7 @@
         <child link="right_hip_x"/>
         <origin xyz="0.0175 0.0 0.051" rpy="${pi/2} 0 ${pi/2}"/>
         <axis xyz="0 0 1"/>
-        <limit lower="${-pi/2}" upper="${pi/2}" effort="${steadwin_effort}" velocity="${steadwin_velocity}"/>
+        <limit lower="${-pi/4}" upper="${pi/2}" effort="${steadwin_effort}" velocity="${steadwin_velocity}"/>
     </joint>
 
     <!-- ****************************************************************************************** -->
@@ -175,14 +175,13 @@
         <child link="left_hip_x"/>
         <origin xyz="0.0175 0.0 0.051" rpy="-${pi/2} 0 -${pi/2}"/>
         <axis xyz="0 0 -1"/>
-        <limit lower="${-pi/2}" upper="${pi/2}" effort="${steadwin_effort}" velocity="${steadwin_velocity}"/>
+        <limit lower="${-pi/4}" upper="${pi/2}" effort="${steadwin_effort}" velocity="${steadwin_velocity}"/>
     </joint>
 
     <!-- ****************************************************************************************** -->
-    <!-- ***************************************** Right Leg *************************************** -->
+    <!-- ***************************************** Right Leg ************************************** -->
     <!-- ****************************************************************************************** -->
 
-    <!-- Physically the right leg: the mesh and inertia names predate the left/right swap. -->
     <link name="right_thigh">
         <visual>
             <origin xyz="0 0 0"/>
@@ -197,7 +196,7 @@
                 <mesh filename="package://${package_name}/meshes/v2/left_thigh.stl" scale="${scale}"/>
             </geometry>
         </collision>
-        <xacro:left_thigh_inertia/>
+        <xacro:right_thigh_inertia/>
     </link>
 
     <link name="right_shin">
@@ -222,7 +221,7 @@
         <child link="right_thigh"/>
         <origin xyz="0.0175 0.0 0.051" rpy="${pi} 0 ${pi}"/>
         <axis xyz="1 0 0"/>
-        <limit lower="${-pi/2}" upper="${pi/2}" effort="${steadwin_effort}" velocity="${steadwin_velocity}"/>
+        <limit lower="${-pi/10}" upper="${pi/2}" effort="${steadwin_effort}" velocity="${steadwin_velocity}"/>
     </joint>
 
     <joint name="right_knee_joint" type="revolute">
@@ -230,14 +229,13 @@
         <child link="right_shin"/>
         <origin xyz="-0.016 -0.0175 -0.29044" rpy="0 0 ${pi/2}"/>
         <axis xyz="-1 0 0"/>
-        <limit lower="${-pi/2}" upper="${pi/2}" effort="${steadwin_effort}" velocity="${steadwin_velocity}"/>
+        <limit lower="${-2*pi/3}" upper="${2*pi/3}" effort="${steadwin_effort}" velocity="${steadwin_velocity}"/>
     </joint>
 
     <!-- ****************************************************************************************** -->
     <!-- ***************************************** Left Leg ************************************** -->
     <!-- ****************************************************************************************** -->
 
-    <!-- Physically the left leg: the mesh and inertia names predate the left/right swap. -->
     <link name="left_thigh">
         <visual>
             <origin xyz="0 0 0"/>
@@ -252,7 +250,7 @@
                 <mesh filename="package://${package_name}/meshes/v2/right_thigh.stl" scale="${scale}"/>
             </geometry>
         </collision>
-        <xacro:right_thigh_inertia/>
+        <xacro:left_thigh_inertia/>
     </link>
 
     <link name="left_shin">
@@ -277,7 +275,7 @@
         <child link="left_thigh"/>
         <origin xyz="0.0175 0.0 0.051" rpy="${pi} 0 ${pi}"/>
         <axis xyz="-1 0 0"/>
-        <limit lower="${-pi/2}" upper="${pi/2}" effort="${steadwin_effort}" velocity="${steadwin_velocity}"/>
+        <limit lower="${-pi/10}" upper="${pi/2}" effort="${steadwin_effort}" velocity="${steadwin_velocity}"/>
     </joint>
 
     <joint name="left_knee_joint" type="revolute">
@@ -285,7 +283,7 @@
         <child link="left_shin"/>
         <origin xyz="-0.016 0.0175 -0.29044" rpy="0 0 -${pi/2}"/>
         <axis xyz="1 0 0"/>
-        <limit lower="${-pi/2}" upper="${pi/2}" effort="${steadwin_effort}" velocity="${steadwin_velocity}"/>
+        <limit lower="${-2*pi/3}" upper="${2*pi/3}" effort="${steadwin_effort}" velocity="${steadwin_velocity}"/>
     </joint>
 
     <!-- ****************************************************************************************** -->
@@ -314,7 +312,7 @@
         <child link="right_foot"/>
         <origin xyz="0.0015 0.0 -0.2905" rpy="0 0 ${pi}"/>
         <axis xyz="1 0 0"/>
-        <limit lower="${-pi/2}" upper="${pi/2}" effort="${steadwin_effort}" velocity="${steadwin_velocity}"/>
+        <limit lower="${-pi/4}" upper="${pi/4}" effort="${steadwin_effort}" velocity="${steadwin_velocity}"/>
     </joint>
 
 
@@ -344,7 +342,7 @@
         <child link="left_foot"/>
         <origin xyz="0.0015 0.0 -0.2905" rpy="0 0 ${pi}"/>
         <axis xyz="-1 0 0"/>
-        <limit lower="${-pi/2}" upper="${pi/2}" effort="${steadwin_effort}" velocity="${steadwin_velocity}"/>
+        <limit lower="${-pi/4}" upper="${pi/4}" effort="${steadwin_effort}" velocity="${steadwin_velocity}"/>
     </joint>
 
 </robot>

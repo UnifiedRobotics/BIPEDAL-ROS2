@@ -37,22 +37,22 @@
     <xacro:property name="hip_x_iyz" value="4.652e-7"/>
     <xacro:property name="hip_x_izz" value="2.05e-4"/>
 
-    <xacro:property name="left_thigh_com" value="-0.0161 0.0015 -0.231"/>
+    <xacro:property name="left_thigh_com" value="-0.0154 -0.0030 -0.231"/>
     <xacro:property name="left_thigh_mass" value="0.5602"/>
     <xacro:property name="left_thigh_ixx" value="6.0e-3"/>
-    <xacro:property name="left_thigh_ixy" value="-9.668e-7"/>
-    <xacro:property name="left_thigh_ixz" value="-4.256e-5"/>
+    <xacro:property name="left_thigh_ixy" value="-1.546e-6"/>
+    <xacro:property name="left_thigh_ixz" value="-2.263e-5"/>
     <xacro:property name="left_thigh_iyy" value="6.0e-3"/>
-    <xacro:property name="left_thigh_iyz" value="5.134e-5"/>
+    <xacro:property name="left_thigh_iyz" value="-8.619e-5"/>
     <xacro:property name="left_thigh_izz" value="2.0e-4"/>
 
-    <xacro:property name="right_thigh_com" value="-0.0154 -0.0030 -0.231"/>
+    <xacro:property name="right_thigh_com" value="-0.0161 0.0015 -0.231"/>
     <xacro:property name="right_thigh_mass" value="0.5602"/>
     <xacro:property name="right_thigh_ixx" value="6.0e-3"/>
-    <xacro:property name="right_thigh_ixy" value="-1.546e-6"/>
-    <xacro:property name="right_thigh_ixz" value="-2.263e-5"/>
+    <xacro:property name="right_thigh_ixy" value="-9.668e-7"/>
+    <xacro:property name="right_thigh_ixz" value="-4.256e-5"/>
     <xacro:property name="right_thigh_iyy" value="6.0e-3"/>
-    <xacro:property name="right_thigh_iyz" value="-8.619e-5"/>
+    <xacro:property name="right_thigh_iyz" value="5.134e-5"/>
     <xacro:property name="right_thigh_izz" value="2.0e-4"/>
 
     <xacro:property name="shin_com" value="-0.0142 -0.0003 -0.231"/>
