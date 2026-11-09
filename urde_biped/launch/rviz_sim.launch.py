@@ -33,7 +33,7 @@ def generate_launch_description():
     )
 
     rviz_config_file = os.path.join(
-        get_package_share_directory(package_name), 'config', 'rviz_rsp.rviz'
+        get_package_share_directory(package_name), 'config', 'rviz', 'rviz_rsp.rviz'
     )
 
     node_rviz = Node(
